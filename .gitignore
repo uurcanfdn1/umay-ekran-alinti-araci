@@ -1,0 +1,15 @@
+/target/
+/dist/
+/*.exe
+!/WinSS.exe
+*.tmp
+*.bak
+*.log
+.env
+.env.*
+*.pfx
+*.pem
+*.key
+/config.json
+/.idea/
+/.vscode/

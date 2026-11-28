@@ -1,0 +1,49 @@
+name: Build and archive WinSS.exe
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "WinSS.exe"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout private source repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust MSVC toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Run tests
+        run: cargo test --locked --target x86_64-pc-windows-msvc
+
+      - name: Build Windows executable
+        run: cargo build --locked --release --target x86_64-pc-windows-msvc
+
+      - name: Save EXE in repository (no release)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $source = 'target/x86_64-pc-windows-msvc/release/win_ss_gui.exe'
+          if (-not (Test-Path -LiteralPath $source)) { throw 'Windows EXE missing' }
+          Copy-Item -LiteralPath $source -Destination 'WinSS.exe' -Force
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --force -- WinSS.exe
+          git diff --cached --quiet
+          if ($LASTEXITCODE -eq 1) {
+            git commit -m 'Archive compiled WinSS.exe'
+            if ($LASTEXITCODE -ne 0) { throw 'Commit failed' }
+            git push origin HEAD:main
+            if ($LASTEXITCODE -ne 0) { throw 'Push failed' }
+          } elseif ($LASTEXITCODE -ne 0) {
+            throw 'Git diff failed'
+          }
