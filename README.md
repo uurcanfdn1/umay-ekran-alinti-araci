@@ -51,3 +51,16 @@ cargo build --release --locked
 ```
 
 Çıktı `target\release\win_ss_gui.exe`. Dağıtımda `WinSS.exe` olarak adlandırılabilir.
+
+## Bağımsız kurulum (Umay Market)
+
+WinSS, Umay Dock olmadan da kullanılabilir. [GitHub Releases](https://github.com/uurcanfdn1/umay-ekran-alinti-araci/releases) üzerinden Windows x64 için iki seçenek yayımlanır:
+
+- `Umay-WinSS-v<surum>-Setup.exe`: Kullanıcı hesabına `%LOCALAPPDATA%\Programs\WinSS` klasörüne kurar; Başlat menüsüne kısayol ve Windows Yüklü Uygulamalar bölümüne WinSS kaldırma kaydı ekler. Umay Market bu Setup.exe paketini kullanır.
+- `WinSS.exe`: Bağımsız/taşınabilir çalıştırılabilir dosya; Windows kurulum kaydı oluşturmaz.
+
+Ayrıca `SHA256SUMS.txt` her iki EXE'nin SHA-256 özetini içerir. Umay Market indirmeden önce GitHub Release dosyasının SHA-256 bilgisini ve indirme sonrasında dosyanın SHA-256 özetini doğrular. Ayarlar `%APPDATA%\win_ss_gui\config.json` içinde kalır.
+
+Umay Dock yüklüyse WinSS zaten Dock içinde kullanılabilir; ayrı kurulum zorunlu değildir. Dock yoksa Market doğrudan bağımsız WinSS sürümünü yükleyebilir.
+
+GitHub Actions `.github/workflows/archive-windows-exe.yml` her yeni sürüm için Windows test ve Release derlemesini çalıştırır, Inno Setup kurulumunu oluşturur ve aynı sürümün üzerine yanlışlıkla yeniden yayın yapmadan sürüm etiketini oluşturur.
