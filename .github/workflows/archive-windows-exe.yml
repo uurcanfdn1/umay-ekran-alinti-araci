@@ -18,7 +18,7 @@ permissions:
 
 concurrency:
   group: winss-release-main
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   release:
@@ -46,7 +46,7 @@ jobs:
           targets: x86_64-pc-windows-msvc
 
       - name: Test Windows source
-        run: cargo test --locked --target x86_64-pc-windows-msvc
+        run: cargo test --locked --release --target x86_64-pc-windows-msvc
 
       - name: Build Release EXE from this source commit
         run: cargo build --locked --release --target x86_64-pc-windows-msvc
