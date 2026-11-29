@@ -1,49 +1,129 @@
-name: Build and archive WinSS.exe
+name: Build and publish WinSS
 
 on:
-  workflow_dispatch:
   push:
     branches: [main]
-    paths-ignore:
-      - "WinSS.exe"
+    paths:
+      - ".github/workflows/archive-windows-exe.yml"
+      - "installer/**"
+      - "src/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+  workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: winss-release-main
+  cancel-in-progress: false
+
 jobs:
-  build:
-    runs-on: windows-latest
+  release:
+    runs-on: windows-2022
     steps:
-      - name: Checkout private source repository
+      - name: Checkout source
         uses: actions/checkout@v4
+
+      - name: Set version from Cargo.toml
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $match = [regex]::Match((Get-Content 'Cargo.toml' -Raw), '(?m)^version\s*=\s*"(?<version>\d+\.\d+\.\d+)"')
+          if (-not $match.Success) { throw 'Cargo.toml version missing or invalid' }
+          $version = $match.Groups['version'].Value
+          "WINSS_VERSION=$version" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+          Write-Output "Publishing WinSS v$version"
+
+      - name: Ensure version is not already published
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          gh release view "v$env:WINSS_VERSION" --repo "$env:GITHUB_REPOSITORY" *> $null
+          if ($LASTEXITCODE -eq 0) { throw "v$env:WINSS_VERSION already exists; bump Cargo.toml before publishing again" }
 
       - name: Install Rust MSVC toolchain
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: x86_64-pc-windows-msvc
 
-      - name: Run tests
+      - name: Test Windows source
         run: cargo test --locked --target x86_64-pc-windows-msvc
 
-      - name: Build Windows executable
+      - name: Build Release EXE from this source commit
         run: cargo build --locked --release --target x86_64-pc-windows-msvc
 
-      - name: Save EXE in repository (no release)
+      - name: Prepare standalone EXE
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $source = 'target/x86_64-pc-windows-msvc/release/win_ss_gui.exe'
-          if (-not (Test-Path -LiteralPath $source)) { throw 'Windows EXE missing' }
-          Copy-Item -LiteralPath $source -Destination 'WinSS.exe' -Force
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add --force -- WinSS.exe
-          git diff --cached --quiet
-          if ($LASTEXITCODE -eq 1) {
-            git commit -m 'Archive compiled WinSS.exe'
-            if ($LASTEXITCODE -ne 0) { throw 'Commit failed' }
-            git push origin HEAD:main
-            if ($LASTEXITCODE -ne 0) { throw 'Push failed' }
-          } elseif ($LASTEXITCODE -ne 0) {
-            throw 'Git diff failed'
+          $exe = 'target/x86_64-pc-windows-msvc/release/win_ss_gui.exe'
+          if (-not (Test-Path -LiteralPath $exe)) { throw 'Compiled WinSS EXE missing' }
+          New-Item -ItemType Directory -Force 'build', 'dist' | Out-Null
+          Copy-Item -LiteralPath $exe -Destination 'build/WinSS.exe' -Force
+          Copy-Item -LiteralPath $exe -Destination 'dist/WinSS.exe' -Force
+          if ((Get-Item 'dist/WinSS.exe').Length -lt 100000) { throw 'Compiled WinSS EXE unexpectedly small' }
+
+      - name: Install Inno Setup when needed
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $paths = @(
+            "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
+            "$env:ProgramFiles\Inno Setup 6\ISCC.exe"
+          )
+          $compiler = $paths | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+          if (-not $compiler) {
+            choco install innosetup --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { throw 'Inno Setup installation failed' }
           }
+
+      - name: Package per-user Windows installer
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $paths = @(
+            "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
+            "$env:ProgramFiles\Inno Setup 6\ISCC.exe"
+          )
+          $compiler = $paths | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+          if (-not $compiler) { throw 'ISCC.exe is unavailable' }
+          & $compiler "/DMyAppVersion=$env:WINSS_VERSION" 'installer/WinSS.iss'
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed with $LASTEXITCODE" }
+          $setup = "dist/Umay-WinSS-v$env:WINSS_VERSION-Setup.exe"
+          if (-not (Test-Path -LiteralPath $setup)) { throw "Setup EXE missing: $setup" }
+          if ((Get-Item $setup).Length -lt 100000) { throw 'Setup EXE unexpectedly small' }
+
+      - name: Compute SHA-256 checksums
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $setup = "dist/Umay-WinSS-v$env:WINSS_VERSION-Setup.exe"
+          $files = @($setup, 'dist/WinSS.exe')
+          $lines = foreach ($file in $files) {
+            $hash = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$hash  $(Split-Path $file -Leaf)"
+          }
+          $lines | Set-Content -Path 'dist/SHA256SUMS.txt' -Encoding ascii
+          $lines | ForEach-Object { Write-Output $_ }
+
+      - name: Publish GitHub Release for Umay Market
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $setup = "dist/Umay-WinSS-v$env:WINSS_VERSION-Setup.exe"
+          $notes = @"
+          Standalone WinSS for Windows x64. No Umay Dock installation required.
+
+          - Setup.exe: per-user Windows installer; registers WinSS in Windows Installed Apps.
+          - WinSS.exe: portable application executable.
+          - SHA256SUMS.txt: checksums for both files.
+          - Setup.exe supports Umay Market's GitHub Release and installed-version checks.
+          "@
+          $notes | Set-Content -Path 'dist/RELEASE_NOTES.md' -Encoding utf8
+          gh release create "v$env:WINSS_VERSION" "$setup" 'dist/WinSS.exe' 'dist/SHA256SUMS.txt' --repo "$env:GITHUB_REPOSITORY" --target "$env:GITHUB_SHA" --title "WinSS v$env:WINSS_VERSION" --notes-file 'dist/RELEASE_NOTES.md' --latest
+          if ($LASTEXITCODE -ne 0) { throw "GitHub Release creation failed" }
