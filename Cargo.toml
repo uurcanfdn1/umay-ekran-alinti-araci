@@ -1,6 +1,6 @@
 [package]
 name = "win_ss_gui"
-version = "0.7.4"
+version = "0.7.5"
 edition = "2021"
 
 [dependencies]
@@ -27,3 +27,6 @@ windows = { version = "0.58", features = ["Foundation", "Graphics_Capture", "Gra
 
 
 
+
+[build-dependencies]
+embed-resource = "3.0.12"

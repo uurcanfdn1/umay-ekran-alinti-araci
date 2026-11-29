@@ -1,12 +1,12 @@
 # WinSS 0.7.4
 
-Umay Hub için Rust ile yazılmış Windows x64 ekran görüntüsü aracı. Alan seçince altta çizim araçları, yanda yeniden seçme, kopyalama, kaydetme ve iptal düğmeleri görünür. Seçimin köşelerini sürükleyerek ölçüyü değiştirebilirsin.
+Umay Hub iÃ§in Rust ile yazÄ±lmÄ±ÅŸ Windows x64 ekran gÃ¶rÃ¼ntÃ¼sÃ¼ aracÄ±. Alan seÃ§ince altta Ã§izim araÃ§larÄ±, yanda yeniden seÃ§me, kopyalama, kaydetme ve iptal dÃ¼ÄŸmeleri gÃ¶rÃ¼nÃ¼r. SeÃ§imin kÃ¶ÅŸelerini sÃ¼rÃ¼kleyerek Ã¶lÃ§Ã¼yÃ¼ deÄŸiÅŸtirebilirsin.
 
-Kalem, ok, çizgi, dikdörtgen, elips, metin, fosforlu kalem, mozaik, numaralandırma, silgi ve renk seçici doğrudan görüntüde çalışır.
+Kalem, ok, Ã§izgi, dikdÃ¶rtgen, elips, metin, fosforlu kalem, mozaik, numaralandÄ±rma, silgi ve renk seÃ§ici doÄŸrudan gÃ¶rÃ¼ntÃ¼de Ã§alÄ±ÅŸÄ±r.
 
-Metin aracını seç, görüntüde yazmak istediğin yere tıkla ve doğrudan oraya yaz. Enter metni uygular, Esc taslağı iptal eder. Ekran modu imlecin bulunduğu monitörü editörde açar. Alan modu monitörler arasında seçim yapabilir ve kenardaki küçük taşmaları monitör sınırına oturtur.
+Metin aracÄ±nÄ± seÃ§, gÃ¶rÃ¼ntÃ¼de yazmak istediÄŸin yere tÄ±kla ve doÄŸrudan oraya yaz. Enter metni uygular, Esc taslaÄŸÄ± iptal eder. Ekran modu imlecin bulunduÄŸu monitÃ¶rÃ¼ editÃ¶rde aÃ§ar. Alan modu monitÃ¶rler arasÄ±nda seÃ§im yapabilir ve kenardaki kÃ¼Ã§Ã¼k taÅŸmalarÄ± monitÃ¶r sÄ±nÄ±rÄ±na oturtur.
 
-Arka planda yalnızca kısayol ve komut süreci çalışır. Grafik düzenleyici yakalama veya ayarlar açıldığında başlar ve pencere kapandığında kapanır.
+Arka planda yalnÄ±zca kÄ±sayol ve komut sÃ¼reci Ã§alÄ±ÅŸÄ±r. Grafik dÃ¼zenleyici yakalama veya ayarlar aÃ§Ä±ldÄ±ÄŸÄ±nda baÅŸlar ve pencere kapandÄ±ÄŸÄ±nda kapanÄ±r.
 
 ## Umay Hub ve ISO entegrasyonu
 
@@ -15,34 +15,34 @@ Arka planda yalnızca kısayol ve komut süreci çalışır. Grafik düzenleyici
 | Yeni Yakalama | `WinSS.exe --capture area` |
 | Pencere yakala | `WinSS.exe --capture window` |
 | Ekran yakala | `WinSS.exe --capture monitor` |
-| Tüm ekranları yakala | `WinSS.exe --capture desktop` |
-| Ayarları aç | `WinSS.exe --settings` |
-| Kullanıcı oturumunda gizli başlat | `WinSS.exe --background` |
-| Arka plan sürecini kapat | `WinSS.exe --quit` |
+| TÃ¼m ekranlarÄ± yakala | `WinSS.exe --capture desktop` |
+| AyarlarÄ± aÃ§ | `WinSS.exe --settings` |
+| KullanÄ±cÄ± oturumunda gizli baÅŸlat | `WinSS.exe --background` |
+| Arka plan sÃ¼recini kapat | `WinSS.exe --quit` |
 
-`WinSS.exe` dosyasını Hub'ın uygulama paketine ekleyin ve komutları kurulu dosyanın tam yolu ile çağırın. Oturum başlangıcında çalışması isteniyorsa `--background` çağrısını ISO'nun kullanıcı oturumu başlatma akışına bağlayın. Yakalama kullanıcı oturumunda çalışır ve yönetici izni gerektirmez. Aynı oturumdaki ek çağrılar çalışan örneğe iletilir.
+`WinSS.exe` dosyasÄ±nÄ± Hub'Ä±n uygulama paketine ekleyin ve komutlarÄ± kurulu dosyanÄ±n tam yolu ile Ã§aÄŸÄ±rÄ±n. Oturum baÅŸlangÄ±cÄ±nda Ã§alÄ±ÅŸmasÄ± isteniyorsa `--background` Ã§aÄŸrÄ±sÄ±nÄ± ISO'nun kullanÄ±cÄ± oturumu baÅŸlatma akÄ±ÅŸÄ±na baÄŸlayÄ±n. Yakalama kullanÄ±cÄ± oturumunda Ã§alÄ±ÅŸÄ±r ve yÃ¶netici izni gerektirmez. AynÄ± oturumdaki ek Ã§aÄŸrÄ±lar Ã§alÄ±ÅŸan Ã¶rneÄŸe iletilir.
 
-WinSS çift tıklanınca Ayarlar penceresini açar. Oturum başlangıcına eklenen `--background` komutu pencere açmadan çalışır. Sistem tepsisi ve görev çubuğunda simge göstermez. Yeni kurulumda alan için `PrtSc`, tüm ekranlar için `Ctrl+Shift+S` denenir. Tuş kayıt edilemezse sırasıyla `Ctrl+Alt+A` ve `Ctrl+Alt+D` denenir. Etkin tuşlar ayarlarda görünür. Windows'un ekran alıntısı `PrtSc` ile açılıyorsa **Ayarlar > Erişilebilirlik > Klavye** bölümündeki Print Screen seçeneğini kontrol edin. [Windows klavye ayarları](https://support.microsoft.com/en-gb/accessibility/windows/keyboard-shortcuts-in-windows)
+WinSS Ã§ift tÄ±klanÄ±nca Ayarlar penceresini aÃ§ar. Oturum baÅŸlangÄ±cÄ±na eklenen `--background` komutu pencere aÃ§madan Ã§alÄ±ÅŸÄ±r. Sistem tepsisi ve gÃ¶rev Ã§ubuÄŸunda simge gÃ¶stermez. Yeni kurulumda alan iÃ§in `PrtSc`, tÃ¼m ekranlar iÃ§in `Ctrl+Shift+S` denenir. TuÅŸ kayÄ±t edilemezse sÄ±rasÄ±yla `Ctrl+Alt+A` ve `Ctrl+Alt+D` denenir. Etkin tuÅŸlar ayarlarda gÃ¶rÃ¼nÃ¼r. Windows'un ekran alÄ±ntÄ±sÄ± `PrtSc` ile aÃ§Ä±lÄ±yorsa **Ayarlar > EriÅŸilebilirlik > Klavye** bÃ¶lÃ¼mÃ¼ndeki Print Screen seÃ§eneÄŸini kontrol edin. [Windows klavye ayarlarÄ±](https://support.microsoft.com/en-gb/accessibility/windows/keyboard-shortcuts-in-windows)
 
-Önceki ayarlar `%APPDATA%\win_ss_gui\config.json` üzerinden okunur. Oturumda başlatma seçeneği yeni kurulumda kapalıdır. Varsayılan PNG dizini **Resimler > EkranGoruntuleri**.
+Ã–nceki ayarlar `%APPDATA%\win_ss_gui\config.json` Ã¼zerinden okunur. Oturumda baÅŸlatma seÃ§eneÄŸi yeni kurulumda kapalÄ±dÄ±r. VarsayÄ±lan PNG dizini **Resimler > EkranGoruntuleri**.
 
-## Ayarları açma
+## AyarlarÄ± aÃ§ma
 
-Yakalama kısayoluna bas, seçim çubuğundaki dişli **Ayarlar** düğmesine tıkla. **Kısayollar** sekmesinde iki yakalama tuşunu değiştirebilir, **Kayıt ve başlangıç** sekmesinde kayıt klasörünü ve oturumda başlatmayı ayarlayabilirsin. **Ayarları Kaydet** ile değişiklikler uygulanır. Ayarlar Hub üzerinden veya `WinSS.exe --settings` komutuyla da açılır.
+Yakalama kÄ±sayoluna bas, seÃ§im Ã§ubuÄŸundaki diÅŸli **Ayarlar** dÃ¼ÄŸmesine tÄ±kla. **KÄ±sayollar** sekmesinde iki yakalama tuÅŸunu deÄŸiÅŸtirebilir, **KayÄ±t ve baÅŸlangÄ±Ã§** sekmesinde kayÄ±t klasÃ¶rÃ¼nÃ¼ ve oturumda baÅŸlatmayÄ± ayarlayabilirsin. **AyarlarÄ± Kaydet** ile deÄŸiÅŸiklikler uygulanÄ±r. Ayarlar Hub Ã¼zerinden veya `WinSS.exe --settings` komutuyla da aÃ§Ä±lÄ±r.
 
-Print Screen tuşunu tek başına kullanmak için **Kısayollar** sekmesinde istediğin yakalama modundaki **Tek tuş PrtSc** düğmesine ve ardından **Ayarları Kaydet** düğmesine tıkla.
+Print Screen tuÅŸunu tek baÅŸÄ±na kullanmak iÃ§in **KÄ±sayollar** sekmesinde istediÄŸin yakalama modundaki **Tek tuÅŸ PrtSc** dÃ¼ÄŸmesine ve ardÄ±ndan **AyarlarÄ± Kaydet** dÃ¼ÄŸmesine tÄ±kla.
 
-Kısayol kutusunda **Win + Shift** seçildiğinde ana tuş **S** olarak seçilir. Bu tercihi kaydettiğinde, WinSS arka planda çalıştığı sürece Win + Shift + S seçtiğin WinSS yakalama modunu açar. Başka bir tuş grubu seçtiğinde Windows kendi kısayolunu yeniden alır.
+KÄ±sayol kutusunda **Win + Shift** seÃ§ildiÄŸinde ana tuÅŸ **S** olarak seÃ§ilir. Bu tercihi kaydettiÄŸinde, WinSS arka planda Ã§alÄ±ÅŸtÄ±ÄŸÄ± sÃ¼rece Win + Shift + S seÃ§tiÄŸin WinSS yakalama modunu aÃ§ar. BaÅŸka bir tuÅŸ grubu seÃ§tiÄŸinde Windows kendi kÄ±sayolunu yeniden alÄ±r.
 
-Pencereli uygulama öndeyken WinSS önce Windows Graphics Capture ile ilgili monitörü yakalar. Tam ekran uygulamada önce DXGI kullanılır. GPU yöntemleri kullanılabilir bir görüntü vermezse WinSS masaüstü yakalamaya döner. Tam ekran pencere seçim katmanına odak vermiyorsa, kare alındıktan sonra geçici olarak küçültülebilir. Yakalama kapandığında WinSS küçülttüğü pencereyi geri getirir. [DXGI Desktop Duplication](https://learn.microsoft.com/en-ie/windows-hardware/drivers/display/desktop-duplication-api)
+Pencereli uygulama Ã¶ndeyken WinSS Ã¶nce Windows Graphics Capture ile ilgili monitÃ¶rÃ¼ yakalar. Tam ekran uygulamada Ã¶nce DXGI kullanÄ±lÄ±r. GPU yÃ¶ntemleri kullanÄ±labilir bir gÃ¶rÃ¼ntÃ¼ vermezse WinSS masaÃ¼stÃ¼ yakalamaya dÃ¶ner. Tam ekran pencere seÃ§im katmanÄ±na odak vermiyorsa, kare alÄ±ndÄ±ktan sonra geÃ§ici olarak kÃ¼Ã§Ã¼ltÃ¼lebilir. Yakalama kapandÄ±ÄŸÄ±nda WinSS kÃ¼Ã§Ã¼lttÃ¼ÄŸÃ¼ pencereyi geri getirir. [DXGI Desktop Duplication](https://learn.microsoft.com/en-ie/windows-hardware/drivers/display/desktop-duplication-api)
 
-## Kısayollar
+## KÄ±sayollar
 
-- `Ctrl+C` görüntüyü panoya kopyalar.
+- `Ctrl+C` gÃ¶rÃ¼ntÃ¼yÃ¼ panoya kopyalar.
 - `Enter` veya `Ctrl+S` PNG kaydeder.
-- `Ctrl+Z` son çizimi geri alır.
-- `Ctrl+Y` veya `Ctrl+Shift+Z` geri alınan çizimi yine yapar.
-- `Esc` mevcut yakalamayı kapatır.
+- `Ctrl+Z` son Ã§izimi geri alÄ±r.
+- `Ctrl+Y` veya `Ctrl+Shift+Z` geri alÄ±nan Ã§izimi yine yapar.
+- `Esc` mevcut yakalamayÄ± kapatÄ±r.
 
 ## Derleme
 
@@ -50,17 +50,21 @@ Pencereli uygulama öndeyken WinSS önce Windows Graphics Capture ile ilgili mon
 cargo build --release --locked
 ```
 
-Çıktı `target\release\win_ss_gui.exe`. Dağıtımda `WinSS.exe` olarak adlandırılabilir.
+Ã‡Ä±ktÄ± `target\release\win_ss_gui.exe`. DaÄŸÄ±tÄ±mda `WinSS.exe` olarak adlandÄ±rÄ±labilir.
 
-## Bağımsız kurulum (Umay Market)
+## BaÄŸÄ±msÄ±z kurulum (Umay Market)
 
-WinSS, Umay Dock olmadan da kullanılabilir. [GitHub Releases](https://github.com/uurcanfdn1/umay-ekran-alinti-araci/releases) üzerinden Windows x64 için iki seçenek yayımlanır:
+WinSS, Umay Dock olmadan da kullanÄ±labilir. [GitHub Releases](https://github.com/uurcanfdn1/umay-ekran-alinti-araci/releases) Ã¼zerinden Windows x64 iÃ§in iki seÃ§enek yayÄ±mlanÄ±r:
 
-- `Umay-WinSS-v<surum>-Setup.exe`: Kullanıcı hesabına `%LOCALAPPDATA%\Programs\WinSS` klasörüne kurar; Başlat menüsüne kısayol ve Windows Yüklü Uygulamalar bölümüne WinSS kaldırma kaydı ekler. Umay Market bu Setup.exe paketini kullanır.
-- `WinSS.exe`: Bağımsız/taşınabilir çalıştırılabilir dosya; Windows kurulum kaydı oluşturmaz.
+- `Umay-WinSS-v<surum>-Setup.exe`: KullanÄ±cÄ± hesabÄ±na `%LOCALAPPDATA%\Programs\WinSS` klasÃ¶rÃ¼ne kurar; BaÅŸlat menÃ¼sÃ¼ne kÄ±sayol ve Windows YÃ¼klÃ¼ Uygulamalar bÃ¶lÃ¼mÃ¼ne WinSS kaldÄ±rma kaydÄ± ekler. Umay Market bu Setup.exe paketini kullanÄ±r.
+- `WinSS.exe`: BaÄŸÄ±msÄ±z/taÅŸÄ±nabilir Ã§alÄ±ÅŸtÄ±rÄ±labilir dosya; Windows kurulum kaydÄ± oluÅŸturmaz.
 
-Ayrıca `SHA256SUMS.txt` her iki EXE'nin SHA-256 özetini içerir. Umay Market indirmeden önce GitHub Release dosyasının SHA-256 bilgisini ve indirme sonrasında dosyanın SHA-256 özetini doğrular. Ayarlar `%APPDATA%\win_ss_gui\config.json` içinde kalır.
+AyrÄ±ca `SHA256SUMS.txt` her iki EXE'nin SHA-256 Ã¶zetini iÃ§erir. Umay Market indirmeden Ã¶nce GitHub Release dosyasÄ±nÄ±n SHA-256 bilgisini ve indirme sonrasÄ±nda dosyanÄ±n SHA-256 Ã¶zetini doÄŸrular. Ayarlar `%APPDATA%\win_ss_gui\config.json` iÃ§inde kalÄ±r.
 
-Umay Dock yüklüyse WinSS zaten Dock içinde kullanılabilir; ayrı kurulum zorunlu değildir. Dock yoksa Market doğrudan bağımsız WinSS sürümünü yükleyebilir.
+Umay Dock yÃ¼klÃ¼yse WinSS zaten Dock iÃ§inde kullanÄ±labilir; ayrÄ± kurulum zorunlu deÄŸildir. Dock yoksa Market doÄŸrudan baÄŸÄ±msÄ±z WinSS sÃ¼rÃ¼mÃ¼nÃ¼ yÃ¼kleyebilir.
 
-GitHub Actions `.github/workflows/archive-windows-exe.yml` her yeni sürüm için Windows test ve Release derlemesini çalıştırır, Inno Setup kurulumunu oluşturur ve aynı sürümün üzerine yanlışlıkla yeniden yayın yapmadan sürüm etiketini oluşturur.
+GitHub Actions `.github/workflows/archive-windows-exe.yml` her yeni sÃ¼rÃ¼m iÃ§in Windows test ve Release derlemesini Ã§alÄ±ÅŸtÄ±rÄ±r, Inno Setup kurulumunu oluÅŸturur ve aynÄ± sÃ¼rÃ¼mÃ¼n Ã¼zerine yanlÄ±ÅŸlÄ±kla yeniden yayÄ±n yapmadan sÃ¼rÃ¼m etiketini oluÅŸturur.
+
+## WinSS v0.7.5 simgesi
+
+WinSS, kullanıcının seçtiği sade turkuaz ekran yakalama ikonunu kullanır. assets/winss-icon.png pencere simgesine, assets/winss.ico Windows EXE ve Setup dosyası simgelerine gömülür. Artı ve kesikli seçim çerçevesi tasarımı, Umay Dock simgesinden bağımsızdır.

@@ -36,35 +36,16 @@ pub fn style(ctx: &egui::Context) {
 }
 
 pub fn icon() -> egui::IconData {
-    let mut rgba = vec![0; 32 * 32 * 4];
-    for y in 1usize..31 {
-        for x in 1usize..31 {
-            let corner_x = x.min(31 - x);
-            let corner_y = y.min(31 - y);
-            if corner_x < 5 && corner_y < 5 && (5 - corner_x).pow(2) + (5 - corner_y).pow(2) > 22 {
-                continue;
-            }
-            let edge_x = (8..=9).contains(&x) || (22..=23).contains(&x);
-            let edge_y = (8..=9).contains(&y) || (22..=23).contains(&y);
-            let horizontal = (8..=13).contains(&x) || (18..=23).contains(&x);
-            let vertical = (8..=13).contains(&y) || (18..=23).contains(&y);
-            let cross = (x == 15 && (13..=17).contains(&y)) || (y == 15 && (13..=17).contains(&x));
-            let color = if (edge_x && vertical) || (edge_y && horizontal) || cross {
-                ACCENT
-            } else {
-                PANEL
-            };
-            let offset = (y * 32 + x) * 4;
-            rgba[offset..offset + 4].copy_from_slice(&color.to_array());
-        }
-    }
+    // Keep the Windows titlebar icon in sync with the packaged EXE.
+    let image = image::load_from_memory(include_bytes!("../assets/winss-icon.png"))
+        .expect("embedded WinSS icon must be a valid PNG")
+        .into_rgba8();
     egui::IconData {
-        rgba,
-        width: 32,
-        height: 32,
+        width: image.width(),
+        height: image.height(),
+        rgba: image.into_raw(),
     }
 }
-
 fn surface(padding: f32) -> Frame {
     Frame::none()
         .fill(PANEL)
@@ -138,14 +119,14 @@ pub fn settings(
                 ui.painter().text(
                     Pos2::new(area.left() + 4.0, area.center().y),
                     egui::Align2::LEFT_CENTER,
-                    "Umay Hub · Ekran Görüntüsü",
+                    "Umay Hub Â· Ekran GÃ¶rÃ¼ntÃ¼sÃ¼",
                     egui::FontId::proportional(13.0),
                     TEXT,
                 );
                 if drag.drag_started() {
                     ctx.send_viewport_cmd(egui::ViewportCommand::StartDrag);
                 }
-                if icon_button(ui, Glyph::Close, "Ayarları kapat", false).clicked() {
+                if icon_button(ui, Glyph::Close, "AyarlarÄ± kapat", false).clicked() {
                     action = SettingsAction::Close;
                 }
             });
@@ -159,7 +140,7 @@ pub fn settings(
         )
         .show(ctx, |ui| {
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                if button(ui, "Ayarları Kaydet", true).clicked() {
+                if button(ui, "AyarlarÄ± Kaydet", true).clicked() {
                     action = SettingsAction::Save;
                 }
                 ui.add_space(8.0);
@@ -186,29 +167,29 @@ pub fn settings(
             ui.add_space(11.0);
 
             ui.horizontal(|ui| {
-                settings_tab(ui, &mut page, SettingsPage::Shortcuts, "Kısayollar");
-                settings_tab(ui, &mut page, SettingsPage::Storage, "Kayıt ve başlangıç");
+                settings_tab(ui, &mut page, SettingsPage::Shortcuts, "KÄ±sayollar");
+                settings_tab(ui, &mut page, SettingsPage::Storage, "KayÄ±t ve baÅŸlangÄ±Ã§");
             });
             ui.add_space(8.0);
 
             egui::ScrollArea::vertical().show(ui, |ui| {
                 match page {
                     SettingsPage::Shortcuts => {
-                        shortcut_row(ui, "Alan seçimi", "Dikdörtgen alan seçiciyi açar.",
+                        shortcut_row(ui, "Alan seÃ§imi", "DikdÃ¶rtgen alan seÃ§iciyi aÃ§ar.",
                             &mut draft.area_mod, &mut draft.area_key, shortcuts[0]);
-                        shortcut_row(ui, "Tüm ekranlar", "Tüm monitörleri tek görüntüde yakalar.",
+                        shortcut_row(ui, "TÃ¼m ekranlar", "TÃ¼m monitÃ¶rleri tek gÃ¶rÃ¼ntÃ¼de yakalar.",
                             &mut draft.full_mod, &mut draft.full_key, shortcuts[1]);
                         if draft.area_key == "PrintScreen" || draft.full_key == "PrintScreen" {
                             ui.add_space(3.0);
-                            ui.label(RichText::new("PrtSc Windows’un aracını açıyorsa Ayarlar > Erişilebilirlik > Klavye bölümündeki ekran alıntısı seçeneğini kontrol et.").color(MUTED));
+                            ui.label(RichText::new("PrtSc Windowsâ€™un aracÄ±nÄ± aÃ§Ä±yorsa Ayarlar > EriÅŸilebilirlik > Klavye bÃ¶lÃ¼mÃ¼ndeki ekran alÄ±ntÄ±sÄ± seÃ§eneÄŸini kontrol et.").color(MUTED));
                         }
                     }
                     SettingsPage::Storage => {
                         surface(16.0).show(ui, |ui| {
                             ui.set_width(ui.available_width());
-                            heading(ui, "PNG klasörü");
+                            heading(ui, "PNG klasÃ¶rÃ¼");
                             ui.horizontal(|ui| {
-                                if button(ui, "Klasör Seç", false).clicked() {
+                                if button(ui, "KlasÃ¶r SeÃ§", false).clicked() {
                                     if let Some(path) = rfd::FileDialog::new().set_directory(&draft.save_dir).pick_folder() {
                                         draft.save_dir = path;
                                     }
@@ -220,8 +201,8 @@ pub fn settings(
                         });
                         surface(16.0).show(ui, |ui| {
                             ui.set_width(ui.available_width());
-                            heading(ui, "Windows başlangıcı");
-                            ui.checkbox(&mut draft.auto_start, "Oturum açıldığında WinSS’i gizli başlat");
+                            heading(ui, "Windows baÅŸlangÄ±cÄ±");
+                            ui.checkbox(&mut draft.auto_start, "Oturum aÃ§Ä±ldÄ±ÄŸÄ±nda WinSSâ€™i gizli baÅŸlat");
                         });
                     }
                 }
@@ -264,7 +245,7 @@ fn shortcut_row(
         ui.horizontal(|ui| {
             heading(ui, name);
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                let label = active.map_or_else(|| "Etkin değil".into(), settings::hotkey_label);
+                let label = active.map_or_else(|| "Etkin deÄŸil".into(), settings::hotkey_label);
                 Frame::none()
                     .rounding(6.0)
                     .fill(BG)
@@ -300,13 +281,13 @@ fn shortcut_row(
                     egui::ComboBox::from_id_salt((name, "mods"))
                         .width(144.0)
                         .selected_text(match mods.as_str() {
-                            "Yok" => "Tuş grubu yok",
+                            "Yok" => "TuÅŸ grubu yok",
                             "Win+Shift" => "Win + Shift",
                             value => value,
                         })
                         .show_ui(ui, |ui| {
                             for (value, label) in [
-                                ("Yok", "Tuş grubu yok"),
+                                ("Yok", "TuÅŸ grubu yok"),
                                 ("Win+Shift", "Win + Shift"),
                                 ("Ctrl+Shift", "Ctrl + Shift"),
                                 ("Ctrl+Alt", "Ctrl + Alt"),
@@ -345,12 +326,12 @@ fn shortcut_row(
                     .response
                     .on_disabled_hover_text("Win + Shift + S");
                     let print_screen_only = mods == "Yok" && key == "PrintScreen";
-                    let preset = egui::Button::new("Tek tuş PrtSc")
+                    let preset = egui::Button::new("Tek tuÅŸ PrtSc")
                         .selected(print_screen_only)
                         .min_size(Vec2::new(106.0, 34.0));
                     if ui
                         .add(preset)
-                        .on_hover_text("Print Screen tek başına")
+                        .on_hover_text("Print Screen tek baÅŸÄ±na")
                         .clicked()
                     {
                         *mods = "Yok".into();
@@ -360,7 +341,7 @@ fn shortcut_row(
             });
             if settings::hotkey(mods, key) != active {
                 ui.label(
-                    RichText::new("Seçim etkin tuştan farklı")
+                    RichText::new("SeÃ§im etkin tuÅŸtan farklÄ±")
                         .small()
                         .color(MUTED),
                 );
@@ -494,14 +475,14 @@ impl Selection {
             .show(ctx, |ui| {
                 surface(5.0).show(ui, |ui| {
                     ui.spacing_mut().item_spacing.y = 4.0;
-                    reselect = icon_button(ui, Glyph::Reselect, "Yeniden Seç", false).clicked();
-                    if icon_button(ui, Glyph::Copy, "Panoya kopyala · Ctrl+C", true).clicked() {
+                    reselect = icon_button(ui, Glyph::Reselect, "Yeniden SeÃ§", false).clicked();
+                    if icon_button(ui, Glyph::Copy, "Panoya kopyala Â· Ctrl+C", true).clicked() {
                         action = EditorAction::Copy;
                     }
-                    if icon_button(ui, Glyph::Save, "PNG Kaydet · Enter", false).clicked() {
+                    if icon_button(ui, Glyph::Save, "PNG Kaydet Â· Enter", false).clicked() {
                         action = EditorAction::Save;
                     }
-                    if icon_button(ui, Glyph::Close, "İptal · Esc", false).clicked() {
+                    if icon_button(ui, Glyph::Close, "Ä°ptal Â· Esc", false).clicked() {
                         action = EditorAction::Cancel;
                     }
                 });
@@ -678,7 +659,7 @@ impl Selection {
                             if icon_button(ui, Glyph::Settings, "Ayarlar", false).clicked() {
                                 action = SelectionAction::Settings;
                             }
-                            if icon_button(ui, Glyph::Close, "İptal · Esc", false).clicked() {
+                            if icon_button(ui, Glyph::Close, "Ä°ptal Â· Esc", false).clicked() {
                                 action = SelectionAction::Cancel;
                             }
                         },
@@ -869,7 +850,7 @@ fn shade_outside(painter: &egui::Painter, canvas: Rect, rect: Rect) {
 }
 
 fn dimensions(painter: &egui::Painter, canvas: Rect, selection: Rect, bounds: Bounds) {
-    let text = format!("{} × {} px", bounds.width, bounds.height);
+    let text = format!("{} Ã— {} px", bounds.width, bounds.height);
     let galley = painter.layout_no_wrap(text, egui::FontId::monospace(12.0), TEXT);
     let size = galley.size() + Vec2::new(14.0, 7.0);
     let pos = Pos2::new(
@@ -948,17 +929,17 @@ fn export_buttons(ui: &mut Ui, editor: &Editor, action: &mut EditorAction) {
         *action = EditorAction::Copy;
     }
     if button(ui, "PNG Kaydet", false)
-        .on_hover_text("Enter · Ctrl+S")
+        .on_hover_text("Enter Â· Ctrl+S")
         .clicked()
     {
         *action = EditorAction::Save;
     }
-    if ui.button("İptal").on_hover_text("Esc").clicked() {
+    if ui.button("Ä°ptal").on_hover_text("Esc").clicked() {
         *action = EditorAction::Cancel;
     }
     ui.label(
         RichText::new(format!(
-            "{} × {} px",
+            "{} Ã— {} px",
             editor.rendered().width(),
             editor.rendered().height()
         ))

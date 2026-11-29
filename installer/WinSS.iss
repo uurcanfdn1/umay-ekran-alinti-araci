@@ -1,5 +1,5 @@
 #ifndef MyAppVersion
-  #define MyAppVersion "0.7.4"
+  #define MyAppVersion "0.7.5"
 #endif
 #define MyAppName "WinSS"
 
@@ -26,6 +26,7 @@ RestartApplications=no
 OutputDir=..\dist
 OutputBaseFilename=Umay-WinSS-v{#MyAppVersion}-Setup
 SetupLogging=yes
+SetupIconFile=..\assets\winss.ico
 
 [Files]
 Source: "..\build\WinSS.exe"; DestDir: "{app}"; Flags: ignoreversion
@@ -34,4 +35,4 @@ Source: "..\build\WinSS.exe"; DestDir: "{app}"; Flags: ignoreversion
 Name: "{autoprograms}\WinSS"; Filename: "{app}\WinSS.exe"; WorkingDir: "{app}"
 
 [Run]
-Filename: "{app}\WinSS.exe"; Description: "WinSS ayarlarını aç"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\WinSS.exe"; Description: "WinSS ayarlarÄ±nÄ± aÃ§"; Flags: nowait postinstall skipifsilent

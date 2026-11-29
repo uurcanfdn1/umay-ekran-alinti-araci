@@ -9,6 +9,8 @@ on:
       - "src/**"
       - "Cargo.toml"
       - "Cargo.lock"
+      - "build.rs"
+      - "assets/**"
   workflow_dispatch:
 
 permissions:
