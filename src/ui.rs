@@ -119,7 +119,7 @@ pub fn settings(
                 ui.painter().text(
                     Pos2::new(area.left() + 4.0, area.center().y),
                     egui::Align2::LEFT_CENTER,
-                    "Umay Hub Â· Ekran GÃ¶rÃ¼ntÃ¼sÃ¼",
+                    "Ekran Alıntı Aracı",
                     egui::FontId::proportional(13.0),
                     TEXT,
                 );
@@ -202,7 +202,7 @@ pub fn settings(
                         surface(16.0).show(ui, |ui| {
                             ui.set_width(ui.available_width());
                             heading(ui, "Windows baÅŸlangÄ±cÄ±");
-                            ui.checkbox(&mut draft.auto_start, "Oturum aÃ§Ä±ldÄ±ÄŸÄ±nda WinSSâ€™i gizli baÅŸlat");
+                            ui.checkbox(&mut draft.auto_start, "Oturum açıldığında Ekran Alıntı Aracı'nı gizli başlat");
                         });
                     }
                 }

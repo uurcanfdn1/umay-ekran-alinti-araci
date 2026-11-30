@@ -1,4 +1,6 @@
-# WinSS 0.7.4
+# Ekran Alıntı Aracı
+
+**v0.7.6:** Windows'ta görünen uygulama adı **Ekran Alıntı Aracı** olarak güncellendi. Dock entegrasyonunun bozulmaması için çalıştırılabilir dosya ve komut satırı adı `WinSS.exe`, ayar dizini ve uygulama kimliği korunur.
 
 Umay Hub iÃ§in Rust ile yazÄ±lmÄ±ÅŸ Windows x64 ekran gÃ¶rÃ¼ntÃ¼sÃ¼ aracÄ±. Alan seÃ§ince altta Ã§izim araÃ§larÄ±, yanda yeniden seÃ§me, kopyalama, kaydetme ve iptal dÃ¼ÄŸmeleri gÃ¶rÃ¼nÃ¼r. SeÃ§imin kÃ¶ÅŸelerini sÃ¼rÃ¼kleyerek Ã¶lÃ§Ã¼yÃ¼ deÄŸiÅŸtirebilirsin.
 
@@ -56,7 +58,7 @@ cargo build --release --locked
 
 WinSS, Umay Dock olmadan da kullanÄ±labilir. [GitHub Releases](https://github.com/uurcanfdn1/umay-ekran-alinti-araci/releases) Ã¼zerinden Windows x64 iÃ§in iki seÃ§enek yayÄ±mlanÄ±r:
 
-- `Umay-WinSS-v<surum>-Setup.exe`: KullanÄ±cÄ± hesabÄ±na `%LOCALAPPDATA%\Programs\WinSS` klasÃ¶rÃ¼ne kurar; BaÅŸlat menÃ¼sÃ¼ne kÄ±sayol ve Windows YÃ¼klÃ¼ Uygulamalar bÃ¶lÃ¼mÃ¼ne WinSS kaldÄ±rma kaydÄ± ekler. Umay Market bu Setup.exe paketini kullanÄ±r.
+- `Ekran-Alinti-Araci-v<surum>-Setup.exe`: KullanÄ±cÄ± hesabÄ±na `%LOCALAPPDATA%\Programs\WinSS` klasÃ¶rÃ¼ne kurar; BaÅŸlat menÃ¼sÃ¼ne kÄ±sayol ve Windows YÃ¼klÃ¼ Uygulamalar bÃ¶lÃ¼mÃ¼ne WinSS kaldÄ±rma kaydÄ± ekler. Umay Market bu Setup.exe paketini kullanÄ±r.
 - `WinSS.exe`: BaÄŸÄ±msÄ±z/taÅŸÄ±nabilir Ã§alÄ±ÅŸtÄ±rÄ±labilir dosya; Windows kurulum kaydÄ± oluÅŸturmaz.
 
 AyrÄ±ca `SHA256SUMS.txt` her iki EXE'nin SHA-256 Ã¶zetini iÃ§erir. Umay Market indirmeden Ã¶nce GitHub Release dosyasÄ±nÄ±n SHA-256 bilgisini ve indirme sonrasÄ±nda dosyanÄ±n SHA-256 Ã¶zetini doÄŸrular. Ayarlar `%APPDATA%\win_ss_gui\config.json` iÃ§inde kalÄ±r.
@@ -65,6 +67,6 @@ Umay Dock yÃ¼klÃ¼yse WinSS zaten Dock iÃ§inde kullanÄ±labilir; ayrÄ± k
 
 GitHub Actions `.github/workflows/archive-windows-exe.yml` her yeni sÃ¼rÃ¼m iÃ§in Windows test ve Release derlemesini Ã§alÄ±ÅŸtÄ±rÄ±r, Inno Setup kurulumunu oluÅŸturur ve aynÄ± sÃ¼rÃ¼mÃ¼n Ã¼zerine yanlÄ±ÅŸlÄ±kla yeniden yayÄ±n yapmadan sÃ¼rÃ¼m etiketini oluÅŸturur.
 
-## WinSS v0.7.5 simgesi
+## Ekran Alıntı Aracı v0.7.6 simgesi
 
 WinSS, kullanıcının seçtiği sade turkuaz ekran yakalama ikonunu kullanır. assets/winss-icon.png pencere simgesine, assets/winss.ico Windows EXE ve Setup dosyası simgelerine gömülür. Artı ve kesikli seçim çerçevesi tasarımı, Umay Dock simgesinden bağımsızdır.

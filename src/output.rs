@@ -25,9 +25,9 @@ pub fn save(img: &RgbaImage, dir: &Path) -> Result<PathBuf, String> {
     let stamp = Local::now().format("%Y-%m-%d_%H-%M-%S_%3f").to_string();
     for suffix in 0..1000 {
         let name = if suffix == 0 {
-            format!("Umay_{stamp}.png")
+            format!("Ekran_{stamp}.png")
         } else {
-            format!("Umay_{stamp}_{suffix}.png")
+            format!("Ekran_{stamp}_{suffix}.png")
         };
         let path = dir.join(name);
         let file = match OpenOptions::new().write(true).create_new(true).open(&path) {

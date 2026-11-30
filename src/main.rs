@@ -700,7 +700,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         ..Default::default()
     };
     eframe::run_native(
-        "Umay Hub · Ekran Görüntüsü",
+        "Ekran Alıntı Aracı",
         options,
         Box::new(move |cc| Ok(Box::new(App::new(cc, initial, app_restart)))),
     )?;
@@ -714,7 +714,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
 fn main() -> std::process::ExitCode {
     if let Err(error) = run() {
         let message: Vec<u16> = error.to_string().encode_utf16().chain([0]).collect();
-        let title: Vec<u16> = "WinSS".encode_utf16().chain([0]).collect();
+        let title: Vec<u16> = "Ekran Alıntı Aracı".encode_utf16().chain([0]).collect();
         unsafe {
             use windows_sys::Win32::UI::WindowsAndMessaging::{MessageBoxW, MB_ICONERROR};
             MessageBoxW(

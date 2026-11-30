@@ -88,7 +88,7 @@ jobs:
           if (-not $compiler) { throw 'ISCC.exe is unavailable' }
           & $compiler "/DMyAppVersion=$env:WINSS_VERSION" 'installer/WinSS.iss'
           if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed with $LASTEXITCODE" }
-          $setup = "dist/Umay-WinSS-v$env:WINSS_VERSION-Setup.exe"
+          $setup = "dist/Ekran-Alinti-Araci-v$env:WINSS_VERSION-Setup.exe"
           if (-not (Test-Path -LiteralPath $setup)) { throw "Setup EXE missing: $setup" }
           if ((Get-Item $setup).Length -lt 100000) { throw 'Setup EXE unexpectedly small' }
 
@@ -96,7 +96,7 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $setup = "dist/Umay-WinSS-v$env:WINSS_VERSION-Setup.exe"
+          $setup = "dist/Ekran-Alinti-Araci-v$env:WINSS_VERSION-Setup.exe"
           $files = @($setup, 'dist/WinSS.exe')
           $lines = foreach ($file in $files) {
             $hash = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()
@@ -111,15 +111,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $ErrorActionPreference = 'Stop'
-          $setup = "dist/Umay-WinSS-v$env:WINSS_VERSION-Setup.exe"
+          $setup = "dist/Ekran-Alinti-Araci-v$env:WINSS_VERSION-Setup.exe"
           $notes = @"
-          Standalone WinSS for Windows x64. No Umay Dock installation required.
+          Ekran Alıntı Aracı (WinSS engine) for Windows x64. No Umay Dock installation required.
 
-          - Setup.exe: per-user Windows installer; registers WinSS in Windows Installed Apps.
+          - Setup.exe: per-user Windows installer; registers Ekran Alıntı Aracı in Windows Installed Apps.
           - WinSS.exe: portable application executable.
           - SHA256SUMS.txt: checksums for both files.
           - Setup.exe supports Umay Market's GitHub Release and installed-version checks.
           "@
           $notes | Set-Content -Path 'dist/RELEASE_NOTES.md' -Encoding utf8
-          gh release create "v$env:WINSS_VERSION" "$setup" 'dist/WinSS.exe' 'dist/SHA256SUMS.txt' --repo "$env:GITHUB_REPOSITORY" --target "$env:GITHUB_SHA" --title "WinSS v$env:WINSS_VERSION" --notes-file 'dist/RELEASE_NOTES.md' --latest
+          gh release create "v$env:WINSS_VERSION" "$setup" 'dist/WinSS.exe' 'dist/SHA256SUMS.txt' --repo "$env:GITHUB_REPOSITORY" --target "$env:GITHUB_SHA" --title "Ekran Alıntı Aracı v$env:WINSS_VERSION" --notes-file 'dist/RELEASE_NOTES.md' --latest
           if ($LASTEXITCODE -ne 0) { throw "GitHub Release creation failed" }
